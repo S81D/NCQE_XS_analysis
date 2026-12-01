@@ -29,6 +29,15 @@ FLUX_KNOBS = ['horncurrent_FluxUnisim', 'expskin_FluxUnisim', 'piplus_PrimaryHad
 UNISIM_SLOTS = {'NormNCMEC': 'XSecShape_CCMEC', 'MaNCEL': 'DecayAngMEC', 'EtaNCEL': 'Theta_Delta2Npi',
                 'MaCCQE': 'NormCCCOH', 'CoulombCCQE': 'ThetaDelta2NRad', 'RPA_CCQE': 'RPA_CCQE',
                 'AxFFCCQEshape': 'AxFFCCQEshape', 'VecFFCCQEshape': 'VecFFCCQEshape'}
+# ToolAnalysis toolchain NCQE_XS_MC writes weight_<dial>_UBGenie and leaves the slot-named branches empty.
+
+
+def _unisim_branch(S, dial):
+    """The dial-named branch if the file has it (NCQE_XS_MC), else the slot name (2026-10 production)."""
+    name = f'weight_{dial}_UBGenie'
+    return name if name in S else f'weight_{UNISIM_SLOTS[dial]}_UBGenie'
+
+
 TRUTH_KEYS = ['trueNeutrinoEnergy', 'trueNuIntxVtx_X', 'trueNuIntxVtx_Y', 'trueNuIntxVtx_Z', 'trueNuPDG', 'trueFSLPdg']
 
 
@@ -60,7 +69,7 @@ def reweight_file(args):
         w_ev, cv_raw = cv_weight(S)
         a0 = _jag(S, 'weight_All0_UBGenie', 100)
         kn = np.stack([_jag(S, f'weight_{k}', 100) for k in FLUX_KNOBS])
-        un = np.stack([_jag(S, f'weight_{s}_UBGenie', 2) for s in UNISIM_SLOTS.values()])
+        un = np.stack([_jag(S, _unisim_branch(S, d), 2) for d in UNISIM_SLOTS])
         tnew = {k: S[k].array(library='np') for k in TRUTH_KEYS}
         n = S.num_entries
     out['ok'] = True
