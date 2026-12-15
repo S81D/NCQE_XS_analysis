@@ -1,14 +1,14 @@
 {
  "provenance": {
-  "date": "2026-10-15T07:50:46",
+  "date": "2026-12-15T15:28:33",
   "python": "3.14.6",
   "platform": "Linux-6.12.76-linuxkit-aarch64-with-glibc2.39",
   "numpy": "2.5.1",
   "uproot": "5.7.5",
   "awkward": "2.10.0",
   "scipy": "1.18.0",
-  "git_branch": "adopted-extraction",
-  "git_commit": "6f144c4",
+  "git_branch": "detvar-empirical-syst",
+  "git_commit": "9a265e1",
   "git_dirty": true,
   "notebook": "07_NCQE_XS_Extraction_Plotting.ipynb"
  },
@@ -39,16 +39,16 @@
    15.226783148462374
   ],
   "secondary": [
-   4.6,
-   4.6
+   3.3,
+   3.3
   ],
   "PMT_tilt": [
    3.1,
    3.1
   ],
   "energy_scale": [
-   7.0,
-   7.0
+   3.4,
+   3.4
   ],
   "vertex": [
    3.0,
@@ -80,11 +80,11 @@
   ]
  },
  "syst": [
-  24.64703249944688,
-  25.17118293279493
+  23.65937892314147,
+  24.204926156388638
  ],
  "total": [
-  25.488232268385428,
-  25.995426970423093
+  24.53446523091882,
+  25.060970120380425
  ]
 }

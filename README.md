@@ -83,7 +83,8 @@ records its provenance (date, git commit, software versions, input directories).
 | "Other" states (06) | −15.23 % (±2.0 % MC stat.) | −15.3 % |
 | Base GENIE de-excitation | σ = 2.2845 (−23.7 %) | 2.28 (−24 %) |
 | Figure (09), closure | the PRD draft-1 figure (`NCQE_comparison_median_systv4_column.png`) is reproduced pixel for pixel, with all 24 plotted values identical, when 09 is given that budget (`final_uncertainties_v4.json`) | — |
-| Budget (07) | syst +24.65 / −25.17 %, total +25.49 / −26.00 %; σ = 3.00 ± 0.19 +0.74/−0.75 | draft 1: +28.1 / −25.5 % |
+| Budget (07), 2026-10-15 | syst +24.65 / −25.17 %, total +25.49 / −26.00 %; σ = 3.00 ± 0.19 +0.74/−0.75 | draft 1: +28.1 / −25.5 % |
+| Budget (07), 2026-12-15: secondary γ 4.6 → 3.3 %, energy scale 7.0 → 3.4 % (full-simulation variants of the CV sample) | syst +23.66 / −24.20 %, total +24.53 / −25.06 %; σ = 3.00 ± 0.19 +0.71/−0.73 | — |
 
 
 **Authorship of v3 code.** The v3 library modules, `08_systematics.py` and the v3 cells of 06 and 07 were written with

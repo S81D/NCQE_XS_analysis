@@ -183,7 +183,7 @@ def draw(out, budget_path, placement, column):
     data_pt = ax.errorbar(x_pt, data_val, yerr=[[err_down], [err_up]], fmt='none', ecolor='k', elinewidth=1 * max(K, 0.8),
                           capsize=5 * K, zorder=11, label='ANNIE ' + r'$2.57 \times 10^{20}$' + ' POT')
     deexc_pt, = ax.plot(x_pt, deexc_alt_val, marker='D', markerfacecolor='none', markeredgecolor='cyan',
-                        markeredgewidth=1.2 * max(K, 0.8), markersize=8 * K, linestyle='none', zorder=98, label='Base GENIE de-excitation')
+                        markeredgewidth=1.2 * max(K, 0.8), markersize=8 * K, linestyle='none', zorder=98, label='Base GENIE deexcitation')
     ax.errorbar(t2k['x'], t2k['val'], xerr=[[t2k['x'] - t2k['x_lo']], [t2k['x_hi'] - t2k['x']]], yerr=t2k['stat'], fmt='^',
                 color='#2ca02c', ecolor='#2ca02c', markersize=6 * K, elinewidth=1.2 * K, capsize=4 * K, zorder=13)
     t2k_pt = ax.errorbar(t2k['x'], t2k['val'], yerr=[[t2k['err_down']], [t2k['err_up']]], fmt='^', color='#2ca02c',
