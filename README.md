@@ -174,7 +174,7 @@ running:
 | `04_Skyshine_Sideband.ipynb` | `MC_directory`, `data_directory`, `offbeam_directory` | same as step 3 | same as step 3 |
 | `04_Skyshine_Sideband.ipynb` | `skyshine_file_names` | `['../../skyshine_100k_no_ext_clusters.root', ..._2.root, ..._3.root]` | Simulated skyshine MC samples. |
 | `05_FULL_DATA_signal_band.ipynb` | `MC_directory`, `data_directory`, `offbeam_directory`, `skyshine_file_names` | same as steps 3-4 | same as steps 3-4 |
-| `06_Primary_Dexcitation_Systematic.ipynb` | `file_name` | `'../GENIE-Empirical-4.417e20-ntuple_dirt_downsampled.root'` | Any aggregate MC sample with follower gamma-ray information (files processed through `xsec_analyzer` are easiest to pair cluster:event). |
+| `06_Primary_Dexcitation_Systematic.ipynb` | none (v3) | — | Reads the per-file Empirical MC from `paths.MC_EMPIRICAL_DIR` (`lib/paths.py`; default `../NCQE-GENIE-samples/MC_GENIE-O16/`, override with `NCQE_MC_EMPIRICAL_DIR`) and `results/08_systematics.json`. The aggregate file `../GENIE-Empirical-4.417e20-ntuple_dirt_downsampled.root` was the input of the pre-v3 notebook only (tag `pre-v3-2026-08-31`). |
 | `Waterfall_Plot.ipynb` | `MC_directory`, `data_directory`, `offbeam_directory`, `skyshine_file_names` | same as steps 3-5 | same as steps 3-5. **Note:** `MC_directory`'s inline comment (`# or 'MC_GENIE-Base/'`) is stale — the value is already `'MC_GENIE-Base/'`, the comment should read `'MC_GENIE-O16/'` as the alternative. |
 
 All `lib/*.csv` and `lib/*.py` references are repo-internal and need no
