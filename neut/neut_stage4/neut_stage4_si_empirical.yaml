@@ -1,0 +1,19 @@
+# Stage 4 test (../STAGE4_PLAN.md), variant SI: the production NCQE toolchain (NC_CC_Nov_6_2025, toolchain
+# NCQE_XS_reco) in its CV-only form (hook config_GENIE_NC_CV.py: LoadGenieEvent, no ReweightFlux, Reweight_fill 0)
+# over the Stage 3 WCSim test outputs of the CV sample's runs 0-9. Submit with --test --ignore-gate.
+production:
+  name: neut_stage4_si_empirical
+  user: doran
+
+runs:
+  range: [0, 9]
+
+toolchain:
+  source_dir: /exp/annie/app/users/doran
+  ta_folder: NC_CC_Nov_6_2025
+  toolchain: NCQE_XS_reco
+  config_hook: /exp/annie/data/users/doran/neut_stage4/config_GENIE_NC_CV.py
+  tarball: /pnfs/annie/scratch/users/doran/tarballs/NC_CC_Nov_6_2025_ToolAnalysis.tar.gz
+  version: neut_cv
+  wcsim_input: /pnfs/annie/scratch/users/doran/ANNIE_MC_Production/neut_stage3_si_empirical/test/wcsim
+  genie_input: /pnfs/annie/persistent/users/doran/NEUT_stage3/SI/ghep

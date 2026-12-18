@@ -1,0 +1,33 @@
+# Stage 6 statistics sample (../PLAN.md), variant R3: the CV sample's runs 10-139, rung B, ndraw 40 (run_stage6a.sh),
+# through anniedirt, WCSim (production tarball) and the production toolchain in its CV-only form (Stage 4 hook).
+# Full-mode campaigns, submitted with --ignore-gate (no mcprod GENIE stage; tests done in neut_stage3/4_*). Each stage
+# reads the previous one from scratch, so no copy step is needed between stages.
+production:
+  name: neut_stats_r3_empirical
+  user: doran
+
+runs:
+  range: [10, 139]
+
+anniedirt:
+  input: /pnfs/annie/persistent/users/doran/NEUT_stats/R3/ghep
+
+wcsim:
+  genie_input: /pnfs/annie/persistent/users/doran/NEUT_stats/R3/ghep
+  dirt_input: /pnfs/annie/scratch/users/doran/ANNIE_MC_Production/neut_stats_r3_empirical/anniedirt
+  tarball: /pnfs/annie/persistent/users/doran/grid_scripts/WCSIM_PRODUCTION/WCSim.tar.gz
+  outputs: pmt
+  resources: {memory: 2000MB, disk: 2GB, lifetime: 3h}
+
+toolchain:
+  source_dir: /exp/annie/app/users/doran
+  ta_folder: NC_CC_Nov_6_2025
+  toolchain: NCQE_XS_reco
+  config_hook: /exp/annie/data/users/doran/neut_stage4/config_GENIE_NC_CV.py
+  # rebuilt 2026-12-03 on persistent from the unchanged source folder: the scratch copy (md5 40f2bc71, Stage 4) is
+  # UNAVAILABLE in dCache (../PLAN.md)
+  tarball: /pnfs/annie/persistent/users/doran/tarballs/NC_CC_Nov_6_2025_ToolAnalysis.tar.gz
+  version: neut_cv
+  wcsim_input: /pnfs/annie/scratch/users/doran/ANNIE_MC_Production/neut_stats_r3_empirical/wcsim
+  genie_input: /pnfs/annie/persistent/users/doran/NEUT_stats/R3/ghep
+  resources: {memory: 2000MB, disk: 5GB, lifetime: 3h}

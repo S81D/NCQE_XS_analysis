@@ -1,0 +1,19 @@
+# WCSim tarballs of the Empirical-model detector variations (NCQE_Paper_Box/Working_Directory_Agent/detvar_empirical)
+# made 2026-12-08T10:37:10-06:00 on anniegpvm02.fnal.gov by doran with make_detvar_tarballs.sh md5 0915aa8567da35a73926cacda3bb7ded
+# source: /pnfs/annie/persistent/users/doran/grid_scripts/WCSIM_PRODUCTION/WCSim.tar.gz md5 021735a4f875f19350b1e1abe2acfee0 (each tarball = the source with only the lines below changed; checked with diff -r)
+QGSP_BIC_HP  WCSim_QGSP_BIC_HP.tar.gz  md5 e3ea89e20838d9c5fab445e55539f31d  bytes 259959477  changed WCSim/build/macros/jobOptions.mac:
+    < /WCSim/physics/list FTFP_BERT_HP # recommended for high energy physics and hadron production up to beam momentum of several tens of GeV/c. : ANNIE: added _HP since we're interested in Gd captures!
+    > /WCSim/physics/list QGSP_BIC_HP # recommended for high energy physics and hadron production up to beam momentum of several tens of GeV/c. : ANNIE: added _HP since we're interested in Gd captures!
+QGSP_INCLXX_HP  WCSim_QGSP_INCLXX_HP.tar.gz  md5 393c067d39393a471a005d755c9574e7  bytes 259959479  changed WCSim/build/macros/jobOptions.mac:
+    < /WCSim/physics/list FTFP_BERT_HP # recommended for high energy physics and hadron production up to beam momentum of several tens of GeV/c. : ANNIE: added _HP since we're interested in Gd captures!
+    > /WCSim/physics/list QGSP_INCLXX_HP # recommended for high energy physics and hadron production up to beam momentum of several tens of GeV/c. : ANNIE: added _HP since we're interested in Gd captures!
+rCE_0.95  WCSim_rCE_0.95.tar.gz  md5 9f5f90d7d9432e45f47cd1d80eeb0478  bytes 259960071  changed WCSim/build/macros/tuning_parameters.mac:
+    < /WCSim/tuning/QEratio 1.50		    #default: 1.40
+    > /WCSim/tuning/QEratio 1.425		    #default: 1.40
+    < /WCSim/tuning/QEratioWB 1.50		#default: 1.00
+    > /WCSim/tuning/QEratioWB 1.425		#default: 1.00
+rCE_1.05  WCSim_rCE_1.05.tar.gz  md5 9e94696a7053811d5f4992098e2157c9  bytes 259959739  changed WCSim/build/macros/tuning_parameters.mac:
+    < /WCSim/tuning/QEratio 1.50		    #default: 1.40
+    > /WCSim/tuning/QEratio 1.575		    #default: 1.40
+    < /WCSim/tuning/QEratioWB 1.50		#default: 1.00
+    > /WCSim/tuning/QEratioWB 1.575		#default: 1.00

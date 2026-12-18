@@ -133,6 +133,8 @@ NCQE_XS_analysis/
 │   ├── paths_template.py      # unused proposal for centralizing the local data paths below, not wired into any script
 │   ├── POT_trigger_FY22_23_summary.csv   # per-run trigger counts / POT for on-beam data
 │   └── offbeam_summary.csv               # per-run trigger counts for off-beam data
+├── detector_variations/        # record of the scripts behind the secondary-γ and energy-scale terms (see its README.md)
+├── neut/                       # record of the NEUT de-excitation comparison chain; the NEUT converter stays on the gpvm (see its README.md)
 └── plots/                      # output directories only -- see note below
     ├── bunch_timing/
     ├── bunch_timing/MC/

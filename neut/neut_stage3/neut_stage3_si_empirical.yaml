@@ -1,0 +1,16 @@
+# Stage 3 test (../STAGE3_PLAN.md), variant SI: rung-B subset GHEP files of the CV sample's runs 0-9 through
+# anniedirt and WCSim. GENIE is not run by mcprod here: submit with --test --ignore-gate. Every key: docs/configuration.md
+production:
+  name: neut_stage3_si_empirical
+  user: doran
+
+runs:
+  range: [0, 9]
+
+anniedirt:
+  input: /pnfs/annie/persistent/users/doran/NEUT_stage3/SI/ghep
+
+wcsim:
+  genie_input: /pnfs/annie/persistent/users/doran/NEUT_stage3/SI/ghep
+  tarball: /pnfs/annie/persistent/users/doran/grid_scripts/WCSIM_PRODUCTION/WCSim.tar.gz
+  outputs: pmt

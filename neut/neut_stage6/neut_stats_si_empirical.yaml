@@ -1,0 +1,33 @@
+# Stage 6 chain-parity control SI x 40 (../PLAN.md, 2026-12-08): GENIE's own records of the rung-B set S of the CV
+# sample's runs 10-139, each written 40 times (run_stage6si.sh), through anniedirt, WCSim (production tarball) and the
+# production toolchain in its CV-only form (Stage 4 hook): the same chain, tarballs and settings as neut_stats_r3/r2.
+# Full-mode campaigns, submitted with --ignore-gate (no mcprod GENIE stage). Each stage reads the previous one from
+# scratch, so no copy step is needed between stages.
+production:
+  name: neut_stats_si_empirical
+  user: doran
+
+runs:
+  range: [10, 139]
+
+anniedirt:
+  input: /pnfs/annie/persistent/users/doran/NEUT_stats/SI/ghep
+
+wcsim:
+  genie_input: /pnfs/annie/persistent/users/doran/NEUT_stats/SI/ghep
+  dirt_input: /pnfs/annie/scratch/users/doran/ANNIE_MC_Production/neut_stats_si_empirical/anniedirt
+  tarball: /pnfs/annie/persistent/users/doran/grid_scripts/WCSIM_PRODUCTION/WCSim.tar.gz
+  outputs: pmt
+  resources: {memory: 2000MB, disk: 2GB, lifetime: 3h}
+
+toolchain:
+  source_dir: /exp/annie/app/users/doran
+  ta_folder: NC_CC_Nov_6_2025
+  toolchain: NCQE_XS_reco
+  config_hook: /exp/annie/data/users/doran/neut_stage4/config_GENIE_NC_CV.py
+  # the tarball of neut_stats_r3/r2 (md5 bbddeb44, built 2026-12-03 from NC_CC_Nov_6_2025 @ bbbd0eca6a)
+  tarball: /pnfs/annie/persistent/users/doran/tarballs/NC_CC_Nov_6_2025_ToolAnalysis.tar.gz
+  version: neut_cv
+  wcsim_input: /pnfs/annie/scratch/users/doran/ANNIE_MC_Production/neut_stats_si_empirical/wcsim
+  genie_input: /pnfs/annie/persistent/users/doran/NEUT_stats/SI/ghep
+  resources: {memory: 2000MB, disk: 5GB, lifetime: 3h}
